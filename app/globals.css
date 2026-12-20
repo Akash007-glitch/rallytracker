@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Obsidian Kinetic Design System */
+  --obsidian: #0a0b0e;
+  --surface: #12141a;
+  --panel: #1a1d24;
+  --ice: #f8fafc;
+  --muted: #94a3b8;
+  --amber-start: #ff5e00;
+  --amber-end: #ffa800;
+  --amber-text: #ffb599;
+  --gold: #fda600;
+  --success: #10b981;
+  --hairline: rgba(226, 232, 240, 0.08);
+  --hairline-strong: rgba(226, 232, 240, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--obsidian);
+  --color-foreground: var(--ice);
+  --color-obsidian: var(--obsidian);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-ice: var(--ice);
+  --color-muted: var(--muted);
+  --color-amber-text: var(--amber-text);
+  --color-gold: var(--gold);
+  --color-success: var(--success);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--obsidian);
+  color: var(--ice);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--obsidian);
+  background-image: radial-gradient(
+    ellipse 75% 42% at 50% -12%,
+    rgba(255, 94, 0, 0.11),
+    transparent 68%
+  );
+  background-attachment: fixed;
+  color: var(--ice);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lenis smooth scroll base integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: var(--font-sora), var(--font-geist-sans), ui-sans-serif, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Amber Kinetic primary button utility */
+.btn-amber {
+  background: linear-gradient(135deg, #ff5e00 0%, #ffa800 100%);
+  color: #0a0b0e;
+  font-weight: 600;
+  box-shadow: 0 4px 20px -4px rgba(255, 94, 0, 0.45);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn-amber:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 24px -4px rgba(255, 130, 0, 0.58);
+}
+
+.btn-amber:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Surface card utility */
+.kinetic-card {
+  background-color: #12141a;
+  border: 1px solid rgba(226, 232, 240, 0.08);
+}
+
+/* Minimal dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0b0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 94, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
