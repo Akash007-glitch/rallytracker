@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Crown, Trophy } from "lucide-react";
 import type { Match, Player, TeamId } from "@/lib/types";
-import { isGamePoint, isMatchPoint } from "@/lib/scoring";
+import { getServiceCourtSide, isGamePoint, isMatchPoint } from "@/lib/scoring";
 import { cn, getInitials } from "@/lib/utils";
 
 interface ScoreboardProps {
@@ -102,6 +102,7 @@ export function Scoreboard({
     const isA = team === "A";
     const isMP = matchPointTeam === team;
     const isGP = gamePointTeam === team;
+    const serveSide = getServiceCourtSide(score);
 
     return (
       <div
@@ -131,14 +132,36 @@ export function Scoreboard({
             {isServing && (
               <span
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+                  "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
                   isA
-                    ? "bg-[#FF5E00]/20 text-[#FFB599] ring-1 ring-[#FF5E00]/40"
-                    : "bg-[#10B981]/20 text-[#34D399] ring-1 ring-[#10B981]/40"
+                    ? "bg-[#FF5E00]/20 text-[#FFB599] ring-1 ring-[#FF5E00]/45"
+                    : "bg-[#10B981]/20 text-[#34D399] ring-1 ring-[#10B981]/45"
                 )}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
-                Serving
+                <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                <span>Serve</span>
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-black/30 p-0.5 text-[9px] font-extrabold">
+                  <span
+                    className={cn(
+                      "rounded-full px-1.5 py-px",
+                      serveSide === "left"
+                        ? "bg-white text-[#0A0B0E]"
+                        : "text-white/35"
+                    )}
+                  >
+                    L
+                  </span>
+                  <span
+                    className={cn(
+                      "rounded-full px-1.5 py-px",
+                      serveSide === "right"
+                        ? "bg-white text-[#0A0B0E]"
+                        : "text-white/35"
+                    )}
+                  >
+                    R
+                  </span>
+                </span>
               </span>
             )}
 

@@ -278,6 +278,13 @@ export function formatGamesSummary(match: Match): string {
   return sets.join(", ");
 }
 
+/**
+ * Official BWF rule: even score serves from the Right court, odd score from the Left court.
+ */
+export function getServiceCourtSide(servingTeamScore: number): "right" | "left" {
+  return servingTeamScore % 2 === 0 ? "right" : "left";
+}
+
 export function getLongestStreak(points: PointEvent[], team: TeamId): number {
   let max = 0;
   let current = 0;

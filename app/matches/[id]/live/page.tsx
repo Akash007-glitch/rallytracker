@@ -14,9 +14,11 @@ import {
   Pause,
   Play,
 } from "lucide-react";
+import { ShuttlecockLoader } from "@/components/ui/ShuttlecockLoader";
 import { useRallyTrack } from "@/components/providers/RallyTrackProvider";
 import {
   applyPointToMatch,
+  getServiceCourtSide,
   getTeamDisplayName,
   isGamePoint,
   isMatchPoint,
@@ -118,6 +120,8 @@ function TapScoreCard({
     ? "match paused"
     : "tap to score";
 
+  const serveSide = getServiceCourtSide(score);
+
   return (
     <motion.button
       type="button"
@@ -127,9 +131,14 @@ function TapScoreCard({
       onClick={onScore}
       aria-label={`Add point for Team ${team}: ${label}. Current score ${score}`}
       className={cn(
-        "group relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[26px] border px-6 py-8 text-center select-none transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:rounded-[30px] sm:py-10",
+        "group relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[26px] border px-6 py-8 text-center select-none transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:rounded-[30px] sm:py-10",
         surfaceStyle,
-        disabled && !isCompleted ? "opacity-60 cursor-not-allowed" : "cursor-pointer",
+        isServing && !isCompleted
+          ? "ring-2 ring-white/60 border-white/70 opacity-100"
+          : !isCompleted && !isWinner
+          ? "opacity-75"
+          : "opacity-100",
+        disabled && !isCompleted ? "opacity-55 cursor-not-allowed" : "cursor-pointer",
         isCompleted && "cursor-default"
       )}
     >
@@ -178,7 +187,7 @@ function TapScoreCard({
         </span>
 
         {/* Serve / Winner pill slot (reserves calm space so layout never jumps) */}
-        <div className="flex h-7 items-center justify-center">
+        <div className="flex h-10 items-center justify-center">
           <AnimatePresence mode="wait">
             {isWinner ? (
               <motion.span
@@ -186,28 +195,50 @@ function TapScoreCard({
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-200"
+                className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-amber-200"
               >
-                <Crown className="h-3 w-3" />
+                <Crown className="h-3.5 w-3.5" />
                 Winner
               </motion.span>
             ) : isServing && !isCompleted ? (
-              <motion.span
-                key="serve"
-                initial={{ opacity: 0, y: -4, scale: 0.92 }}
+              <motion.div
+                key={`serve-${serveSide}`}
+                initial={{ opacity: 0, y: -4, scale: 0.94 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 4, scale: 0.92 }}
-                transition={{ duration: 0.2 }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.08] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/95 backdrop-blur-xs"
+                exit={{ opacity: 0, y: 4, scale: 0.94 }}
+                transition={{ duration: 0.18 }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-black/35 p-1 backdrop-blur-sm"
+                aria-label={`Serving from ${serveSide} court`}
               >
-                <span
-                  className={cn(
-                    "h-1.5 w-1.5 rounded-full animate-pulse",
-                    serveDotTone
-                  )}
-                />
-                Serve
-              </motion.span>
+                <span className="inline-flex items-center gap-1.5 pl-2.5 pr-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                  <span
+                    className={cn("h-2 w-2 rounded-full", serveDotTone)}
+                  />
+                  Serve
+                </span>
+                <div className="inline-grid grid-cols-2 rounded-full bg-white/[0.08] p-0.5 text-[10px] font-extrabold uppercase tracking-[0.1em]">
+                  <span
+                    className={cn(
+                      "rounded-full px-2.5 py-1 transition-all",
+                      serveSide === "left"
+                        ? "bg-white text-[#0A0B0E] shadow-[0_0_16px_rgba(255,255,255,0.45)]"
+                        : "text-white/35"
+                    )}
+                  >
+                    L
+                  </span>
+                  <span
+                    className={cn(
+                      "rounded-full px-2.5 py-1 transition-all",
+                      serveSide === "right"
+                        ? "bg-white text-[#0A0B0E] shadow-[0_0_16px_rgba(255,255,255,0.45)]"
+                        : "text-white/35"
+                    )}
+                  >
+                    R
+                  </span>
+                </div>
+              </motion.div>
             ) : null}
           </AnimatePresence>
         </div>
@@ -272,8 +303,8 @@ function LiveMatchContent() {
 
   if (!hydrated) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center bg-[#0c0d0e] p-6 text-white/40">
-        <div className="text-sm font-medium">Loading match…</div>
+      <div className="min-h-[100dvh] bg-[#050608]">
+        <ShuttlecockLoader fullScreen size="lg" label="Loading match" />
       </div>
     );
   }
@@ -608,8 +639,8 @@ export default function LiveMatchPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[100dvh] items-center justify-center bg-[#0c0d0e] text-white/40">
-          Loading…
+        <div className="min-h-[100dvh] bg-[#050608]">
+          <ShuttlecockLoader fullScreen size="lg" label="Loading match" />
         </div>
       }
     >

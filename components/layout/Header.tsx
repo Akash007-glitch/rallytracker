@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { RotateCcw } from "lucide-react";
 import { useRallyTrack } from "@/components/providers/RallyTrackProvider";
@@ -20,23 +21,16 @@ export function Header({ title, subtitle, actions }: HeaderProps) {
         <Link
           href="/dashboard"
           aria-label="RallyTrack Home"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5E00] to-[#FFA800] text-[#0A0B0E] shadow-[0_4px_14px_-4px_rgba(255,94,0,0.55)] active:scale-95 transition-transform"
+          className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#FF5E00] to-[#FFA800] p-1 shadow-[0_4px_14px_-4px_rgba(255,94,0,0.55)] active:scale-95 transition-transform"
         >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4.5 w-4.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 19l4.5-4.5" />
-            <path d="M8.5 11.5L17 3l4 4-8.5 8.5" />
-            <path d="M7.5 12.5l4 4" />
-            <circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none" />
-          </svg>
+          <Image
+            src="/logo-mark.png"
+            alt="RallyTrack logo"
+            width={32}
+            height={32}
+            className="h-full w-full object-contain"
+            priority
+          />
         </Link>
 
         <div className="min-w-0">

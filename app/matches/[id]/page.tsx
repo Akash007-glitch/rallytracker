@@ -15,6 +15,7 @@ import {
 import { AppShell } from "@/components/layout/AppShell";
 import { Scoreboard } from "@/components/match/Scoreboard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ShuttlecockLoader } from "@/components/ui/ShuttlecockLoader";
 import { useRallyTrack } from "@/components/providers/RallyTrackProvider";
 import { cn, formatRelativeDate, formatTimer } from "@/lib/utils";
 import type { Player } from "@/lib/types";
@@ -28,7 +29,7 @@ function MatchDetailContent() {
   if (!hydrated) {
     return (
       <AppShell title="Match Overview">
-        <div className="h-48 animate-pulse rounded-2xl bg-[#12141A]" />
+        <ShuttlecockLoader size="md" label="Loading match" className="py-24" />
       </AppShell>
     );
   }
@@ -264,7 +265,13 @@ function MatchDetailContent() {
 
 export default function MatchDetailPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#0A0B0E]" />}>
+    <Suspense
+      fallback={
+        <div className="min-h-[100dvh] bg-[#050608]">
+          <ShuttlecockLoader fullScreen size="md" label="Loading match" />
+        </div>
+      }
+    >
       <MatchDetailContent />
     </Suspense>
   );

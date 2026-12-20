@@ -8,6 +8,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { MatchCharts } from "@/components/analytics/MatchCharts";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ShuttlecockLoader } from "@/components/ui/ShuttlecockLoader";
 import { useRallyTrack } from "@/components/providers/RallyTrackProvider";
 import {
   formatGamesSummary,
@@ -27,10 +28,7 @@ function MatchAnalysisContent() {
   if (!hydrated) {
     return (
       <AppShell title="Match Analysis">
-        <div className="space-y-4 animate-pulse">
-          <div className="h-28 rounded-2xl bg-[#12141A]" />
-          <div className="h-80 rounded-2xl bg-[#12141A]" />
-        </div>
+        <ShuttlecockLoader size="md" label="Analyzing stats" className="py-24" />
       </AppShell>
     );
   }
@@ -269,7 +267,13 @@ function MatchAnalysisContent() {
 
 export default function MatchAnalysisPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#0A0B0E]" />}>
+    <Suspense
+      fallback={
+        <div className="min-h-[100dvh] bg-[#050608]">
+          <ShuttlecockLoader fullScreen size="md" label="Analyzing stats" />
+        </div>
+      }
+    >
       <MatchAnalysisContent />
     </Suspense>
   );
