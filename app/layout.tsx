@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
 import { Geist, Sora, JetBrains_Mono } from "next/font/google";
 import { RallyTrackProvider } from "@/components/providers/RallyTrackProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
@@ -45,9 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full bg-[#0A0B0E] text-[#F8FAFC] antialiased selection:bg-[#FF5E00]/30 selection:text-white">
         <SmoothScrollProvider>
           <RallyTrackProvider>
-            <Suspense fallback={null}>
-              <PageTransitionLoader />
-            </Suspense>
+            <PageTransitionLoader />
             {children}
           </RallyTrackProvider>
         </SmoothScrollProvider>
